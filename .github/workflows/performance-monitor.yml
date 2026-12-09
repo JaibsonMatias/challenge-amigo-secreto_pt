@@ -48,7 +48,7 @@ jobs:
               "note": "Source-file size budget; this is not a measurement of compressed transfer size or browser runtime performance."
           }
           Path("performance-report").mkdir(exist_ok=True)
-          Path("performance-report/summary.json").write_text(json.dumps(report, indent=2) + "\\n")
+          Path("performance-report/summary.json").write_text(json.dumps(report, indent=2) + chr(10))
           print(json.dumps(report, indent=2))
           if total > 50 * 1024 * 1024:
               raise SystemExit("Static asset source budget exceeded: 50 MiB total.")
